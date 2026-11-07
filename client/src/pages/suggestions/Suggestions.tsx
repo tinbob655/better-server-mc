@@ -3,7 +3,7 @@ import PageHeader from "../../components/PageHeader.tsx";
 import GenericMarkupSection from "../../components/genericMarkupSection/GenericMarkupSection.tsx";
 import useSuggestion from "../../hooks/useSuggestion.ts";
 import FancyButton from "../../components/fancyButton/FancyButton.tsx";
-import type {Suggestion} from "../../types/suggestion"
+import type {Suggestion} from "../../types/suggestion";
 import SearchBar from "../../components/searchBar/SearchBar.tsx";
 import useSearch from "../../hooks/useSearch.ts";
 
