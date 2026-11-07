@@ -27,9 +27,6 @@ export default function Home():React.ReactElement {
                     This website contains a life and real-time copy of the server's world map. You can see an overview
                     of the entire server's terrain, or you can zoom-in close and marvel as the bases our players have
                     made! You can even see the location of players currently logged in in real-time!
-                    <br/>
-                    Please be aware that you will need a Better Server account in order to view the map for security
-                    purposes.
                 </p>
                 <FancyButton label={"Take a look at the map here!"} to={"/map"} />
             </GenericMarkupSection>

@@ -1,15 +1,11 @@
-import React, {useRef, lazy, Suspense} from 'react';
+import React, {useRef} from 'react';
 import PageHeader from "../../components/PageHeader.tsx";
 import './map.scss'
 import IconButton from "../../components/iconButton/IconButton.tsx";
-import {useAuth} from "../../context/auth/AuthContext.tsx";
 
-const GenericMarkupSection = lazy(() => import("../../components/genericMarkupSection/GenericMarkupSection.tsx"));
-const FancyButton = lazy(() => import("../../components/fancyButton/FancyButton.tsx"));
+
 
 export default function Map(): React.ReactElement {
-
-    const {user} = useAuth();
 
     const wrapperRef = useRef<HTMLDivElement>(null);
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -28,8 +24,6 @@ export default function Map(): React.ReactElement {
     return (
         <React.Fragment>
             <PageHeader title={"Map"} subtitle={"A live map of the server!"} />
-
-            {user ? (
                 <div id={"bluemapWrapper"} ref={wrapperRef}>
                     <IconButton
                         imageLoader={() => import("../../assets/images/buttons/fullscreen.svg")}
@@ -45,17 +39,6 @@ export default function Map(): React.ReactElement {
                         ref={iframeRef}
                     />
                 </div>
-            ) : (
-                <Suspense>
-                    <GenericMarkupSection title={"Access denied"}>
-                        <p className={"errorText"}>
-                            You don't have permission to see the map
-                        </p>
-                        <FancyButton label={"Log in / sign up here!"} to={"/account"} />
-                    </GenericMarkupSection>
-                </Suspense>
-            )}
-
         </React.Fragment>
     )
 }
