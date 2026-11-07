@@ -40,7 +40,7 @@ public final class ChannelListener extends ListenerAdapter {
     public void onMessageReceived(@NonNull MessageReceivedEvent event) {
         if (!this.isAnnouncementsChannel(event.getChannel().getId()) || event.getAuthor().isBot()) return;
 
-        ParsedContent content = this.parseContent(event.getMessage().getContentRaw());
+        ParsedContent content = this.parseContent(event.getMessage().getContentDisplay());
         if (content.title().isBlank()) return; //nothing usable to post
 
         News news = new News();
@@ -61,7 +61,7 @@ public final class ChannelListener extends ListenerAdapter {
         if (!this.isAnnouncementsChannel(event.getChannel().getId()) || event.getAuthor().isBot()) return;
 
         this.newsRepository.findByDiscordMessageId(event.getMessageId()).ifPresent(news -> {
-            ParsedContent content = this.parseContent(event.getMessage().getContentRaw());
+            ParsedContent content = this.parseContent(event.getMessage().getContentDisplay());
             if (content.title().isBlank()) return;
 
             news.setTitle(content.title());
