@@ -33,7 +33,7 @@ export default function Map(): React.ReactElement {
                     />
                     <iframe
                         id={"bluemapFrame"}
-                        src={"https://better-server-mc.duckdns.org/bluemap"}
+                        src={"https://better-server.com/bluemap"}
                         title={"Server Bluemap"}
                         allow={"fullscreen"}
                         ref={iframeRef}
