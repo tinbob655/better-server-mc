@@ -38,4 +38,11 @@ public class RestClientConfig {
                 .baseUrl("https://discord.com/api")
                 .build();
     }
+
+    @Bean("playerDbRestClient")
+    public RestClient playerDbRestClient() {
+        return RestClient.builder()
+                .baseUrl("https://playerdb.co")
+                .build();
+    }
 }

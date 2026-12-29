@@ -8,12 +8,14 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import world.betterserver.server.service.discord.listener.ChannelListener;
+import world.betterserver.server.service.discord.listener.WhitelistListener;
 
 @Configuration
 @RequiredArgsConstructor
 public class DiscordConfig {
 
     private final ChannelListener channelListener;
+    private final WhitelistListener whitelistListener;
 
     @Value("${discord.bot.token}")
     private String botToken;
@@ -22,8 +24,8 @@ public class DiscordConfig {
     @Bean(destroyMethod = "shutdown")
     public JDA jda() throws InterruptedException {
         JDA jda = JDABuilder.createDefault(this.botToken)
-                .enableIntents(GatewayIntent.GUILD_MESSAGES, GatewayIntent.MESSAGE_CONTENT)
-                .addEventListeners(this.channelListener)
+                .enableIntents(GatewayIntent.GUILD_MESSAGES, GatewayIntent.MESSAGE_CONTENT, GatewayIntent.GUILD_MEMBERS)
+                .addEventListeners(this.channelListener, this.whitelistListener)
                 .build();
 
         //we have to wait so that anything else can always assume the bot is working
