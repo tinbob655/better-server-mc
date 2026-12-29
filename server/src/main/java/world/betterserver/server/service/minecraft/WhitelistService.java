@@ -56,13 +56,21 @@ public class WhitelistService {
         //register the account
         try {
             String whitelistId = name;
+            String reply;
             if (bedrock) {
                 whitelistId = this.findBedrockUuid(name).toString();
-                this.rcon.run("fwhitelist add " + whitelistId);
+                reply = this.rcon.run("fwhitelist add " + whitelistId);
             }
-            else if (this.rcon.run("whitelist add " + name).contains("does not exist")) {
-                return "There's no Java account with that name";
+            else {
+                reply = this.rcon.run("whitelist add " + name);
             }
+            System.out.println("RCON reply: " + reply);
+
+            boolean worked = bedrock
+                    ? !reply.contains("Unknown or incomplete command")
+                    : reply.startsWith("Added") || reply.contains("already whitelisted");
+            if (!worked) return "The Minecraft server said: " + reply;
+
             McLink link = this.links.findByDiscordIdAndBedrock(discordId, bedrock).orElseGet(McLink::new);
             if (link.getId() != null && !link.getGameName().equalsIgnoreCase(gameName)) this.revoke(link);
 
@@ -72,7 +80,7 @@ public class WhitelistService {
             link.setWhitelistId(whitelistId);
             this.links.save(link);
 
-            return "Done! User can now play at play.better-server.com";
+            return "Done! They can join at play.better-server.com";
         }
         catch (RestClientException e) {
             return "Could not find that gamertag. Please check spelling and try again";
