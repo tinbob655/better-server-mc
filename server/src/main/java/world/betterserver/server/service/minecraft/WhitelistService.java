@@ -72,7 +72,7 @@ public class WhitelistService {
             link.setWhitelistId(whitelistId);
             this.links.save(link);
 
-            return "You're in! Play at play.better-server.com";
+            return "Done! User can now play at play.better-server.com";
         }
         catch (RestClientException e) {
             return "Could not find that gamertag. Please check spelling and try again";
@@ -115,7 +115,7 @@ public class WhitelistService {
                 .retrieve()
                 .body(JsonNode.class);
 
-        
+
         if (body == null) throw new RestClientException("Empty response from PlayerDB");
         long xuid = Long.parseLong(body.path("data").path("player").path("id").asString());
         return new UUID(0, xuid);
