@@ -10,6 +10,7 @@ import type {AxiosResponse} from "axios";
 import type {Permission} from "../../types/permission.ts";
 
 const UserSummary = lazy(() => import("./userSummary/UserSummary.tsx"));
+const Console = lazy(() => import("./console/Console.tsx"));
 
 export default function Admin(): React.ReactElement {
 
@@ -20,6 +21,7 @@ export default function Admin(): React.ReactElement {
 
     const [showUserAccounts, setShowUserAccounts] = useState<boolean>(false);
     const [allUsers, setAllUsers] = useState<UserSummary[]>([]);
+    const [showConsole, setShowConsole] = useState<boolean>(false);
 
     //get all user accounts when the user requests them
     useEffect(() => {
@@ -68,6 +70,21 @@ export default function Admin(): React.ReactElement {
                             deleteUser={() => handleDeleteUser(summary.username)}
                         />
                     ))}
+                </Suspense>
+            </GenericMarkupSection>
+
+            {/*server console section*/}
+            <GenericMarkupSection title={"Server console"}>
+                <p>
+                    The MC server supports RCON which means there is a fully functional server console here in the website!
+                    Don't worry, its locked behind you being logged in as an admin.
+                </p>
+                <FancyButton
+                    label={`${showConsole ? "Close" : "Open"} console`}
+                    onClick={() => setShowConsole(prev => !prev)}
+                />
+                <Suspense>
+                    {showConsole && <Console/>}
                 </Suspense>
             </GenericMarkupSection>
         </React.Fragment>

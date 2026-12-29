@@ -1,8 +1,10 @@
 package world.betterserver.server.service.minecraft;
 
+import lombok.RequiredArgsConstructor;
 import org.jetbrains.annotations.Contract;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
 import java.io.DataInputStream;
@@ -15,7 +17,10 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 
 @Service
+@RequiredArgsConstructor
 public class RconService {
+
+    private final Environment environment;
 
     private static final int AUTH = 3;
     private static final int COMMAND = 2;
@@ -32,6 +37,12 @@ public class RconService {
     private record Packet(int id, String body) {}
 
     public String run(String command) throws IOException {
+
+        //cannot do RCON if not on the server machine
+        if (!environment.matchesProfiles("prod")) {
+            throw new IOException("Cannot use RCON when not in a production environment");
+        }
+
         try(Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(this.host, this.port), 3000);
             socket.setSoTimeout(5000);

@@ -1,0 +1,23 @@
+div#consoleWrapper {
+
+  div.operationButtonsWrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+
+    margin-right: 7.5%;
+    margin-left: auto;
+    width: fit-content;
+  }
+
+  div.RCONWrapper {
+
+    margin-top: 1rem;
+
+    div.formGroup {
+      width: 50%;
+      margin-right: 7.5%;
+      margin-left: auto;
+    }
+  }
+}
