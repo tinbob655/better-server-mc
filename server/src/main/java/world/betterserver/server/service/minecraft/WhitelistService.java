@@ -64,7 +64,7 @@ public class WhitelistService {
                 return "There's no Java account with that name";
             }
             McLink link = this.links.findByDiscordIdAndBedrock(discordId, bedrock).orElseGet(McLink::new);
-            if (link.getId() == null && !link.getGameName().equalsIgnoreCase(gameName)) this.revoke(link);
+            if (link.getId() != null && !link.getGameName().equalsIgnoreCase(gameName)) this.revoke(link);
 
             link.setDiscordId(discordId);
             link.setBedrock(bedrock);
@@ -115,13 +115,9 @@ public class WhitelistService {
                 .retrieve()
                 .body(JsonNode.class);
 
-        long xuid = 0;
-            if (body == null) {
-                System.err.println("Body was null, retuning 0 uuid");
-            }
-            else {
-                xuid = Long.parseLong(body.path("data").path("player").path("id").asString());
-            }
+        
+        if (body == null) throw new RestClientException("Empty response from PlayerDB");
+        long xuid = Long.parseLong(body.path("data").path("player").path("id").asString());
         return new UUID(0, xuid);
     }
 }

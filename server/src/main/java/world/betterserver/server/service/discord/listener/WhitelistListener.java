@@ -81,7 +81,7 @@ public class WhitelistListener extends ListenerAdapter {
             this.guild.retrieveMemberById(id).queue(
                     member -> {},
                     new ErrorHandler().handle(
-                            List.of(ErrorResponse.UNKNOWN_MESSAGE, ErrorResponse.UNKNOWN_USER),
+                            List.of(ErrorResponse.UNKNOWN_MEMBER, ErrorResponse.UNKNOWN_USER),
                             error -> Thread.startVirtualThread(() -> this.whitelistService.removeAll(id))
                     )
             );
