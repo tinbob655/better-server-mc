@@ -43,6 +43,7 @@ public class RconService {
             if (this.read(in).id() == -1) throw new IOException("RCON password rejected");
 
             //send the command
+            System.out.println("Running command: '" + command + "' on MC server");
             this.send(out, COMMAND, command);
             return this.read(in).body();
         }
