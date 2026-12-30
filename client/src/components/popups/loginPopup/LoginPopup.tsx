@@ -39,8 +39,6 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
     const [confirmedPassword, setConfirmedPassword] = useState<string>('');
     const [profilePicture, setProfilePicture] = useState<File | null>(null);
 
-    const [showGoogleButton, setShowGoogleButton] = useState<boolean>(false);
-
     function toggleMode(): void {
         setMode(prev => prev === 'LOGIN' ? 'SIGNUP' : 'LOGIN');
         setError(null);
@@ -82,12 +80,10 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
     }
 
     function handleGoogleLogin(googleInfo: CredentialResponse): void {
-        if (!discordTicket) {
-            setError("Please verify your Discord membership first.");
-            return;
-        }
         setIsLoading(true);
+        setError(null);
         googleLogin(googleInfo, discordTicket)
+            .then(closeFunction)
             .catch(err => setError(parseAxiosError(err)))
             .finally(() => setIsLoading(false));
     }
@@ -152,25 +148,18 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
                     {error && <p className={"errorText"}>{error}</p>}
 
                     {/*log in with Google button*/}
-                    <div className={"sectionDivider"} style={{width: '66%', height: 2, marginTop: '1rem', marginBottom: '1rem'}}/>
-                    <FancyButton
-                        label={`Or ${mode === "LOGIN" ? "log in" : "sign up"} with google`}
-                        onClick={() => setShowGoogleButton(prev => !prev)}
-                    />
-                    <Suspense>
-                        {showGoogleButton && (
-                            <div style={{width: '75%', marginLeft: 'auto', marginRight: 'auto', marginTop: '1rem'}}>
-                                <GoogleLogin
-                                    onSuccess={handleGoogleLogin}
-                                    onError={() => setError("Failed to log in with Google")}
-                                    useOneTap
-                                    text={mode === 'LOGIN' ? "signin_with" : "signup_with"}
-                                    shape={"pill"}
-                                    theme={"filled_black"}
-                                />
-                            </div>
-                        )}
-                    </Suspense>
+                    <div style={{display: 'flex', justifyContent: 'center', marginTop: '1rem'}}>
+                        <Suspense>
+                            <GoogleLogin
+                                onSuccess={handleGoogleLogin}
+                                onError={() => setError("Failed to log in with Google")}
+                                text={mode === 'LOGIN' ? "signin_with" : "signup_with"}
+                                shape={"pill"}
+                                theme={"filled_black"}
+                                width={300}
+                            />
+                        </Suspense>
+                    </div>
                 </React.Fragment>
             )}
 

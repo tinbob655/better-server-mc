@@ -42,24 +42,26 @@ export default function Account(): React.ReactElement {
                     </GenericMarkupSection>
 
                     {/*change password section*/}
-                    <GenericMarkupSection title={"Change your password"} left>
-                        <p>
-                            If you wish to change your password, you can do so using the below form. Please note that
-                            password changes may take a moment to come into effect.
-                        </p>
-                        <FancyButton
-                            label={"Update password"}
-                            onClick={() => setShowChangePasswordForm(prev => !prev)}
-                            alignment={"LEFT"}
-                        />
-                        <Suspense>
-                            <br/>
-                            {showChangePasswordForm && <ChangePasswordForm/>}
-                        </Suspense>
-                    </GenericMarkupSection>
+                    {!user?.googleUser && (
+                        <GenericMarkupSection title={"Change your password"} left>
+                            <p>
+                                If you wish to change your password, you can do so using the below form. Please note that
+                                password changes may take a moment to come into effect.
+                            </p>
+                            <FancyButton
+                                label={"Update password"}
+                                onClick={() => setShowChangePasswordForm(prev => !prev)}
+                                alignment={"LEFT"}
+                            />
+                            <Suspense>
+                                <br/>
+                                {showChangePasswordForm && <ChangePasswordForm/>}
+                            </Suspense>
+                        </GenericMarkupSection>
+                    )}
 
                     {/*change profile picture section*/}
-                    <GenericMarkupSection title={"Change your profile picture"}>
+                    <GenericMarkupSection title={"Change your profile picture"} left={user?.googleUser}>
                         <p>
                             Use the below form to change your profile picture. Be aware that depending on your browser /
                             data saving mode, it may take some time to show new profile pictures.

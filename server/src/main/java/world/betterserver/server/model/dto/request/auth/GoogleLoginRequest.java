@@ -6,7 +6,6 @@ public record GoogleLoginRequest(
         @NotBlank(message = "ID token is required to log in with Google")
         String idToken,
 
-        @NotBlank(message = "Discord ticket is required")
         String discordTicket
 ) {
 }

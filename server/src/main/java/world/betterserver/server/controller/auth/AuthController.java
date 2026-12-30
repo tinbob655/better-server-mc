@@ -16,6 +16,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -105,7 +107,7 @@ public class AuthController implements AuthControllerTemplate {
             Authentication auth = this.authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.username(), request.password())
             );
-            return this.generateTokenFromAuth(auth);
+            return this.generateTokenFor(auth.getName());
         }
         catch (AuthenticationException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
@@ -117,7 +119,10 @@ public class AuthController implements AuthControllerTemplate {
         Set<Permission> permissions = auth.getAuthorities().stream()
                 .map(a -> Permission.valueOf(a.getAuthority()))
                 .collect(Collectors.toSet());
-        return ResponseEntity.ok(new CurrentUserResponse(auth.getName(), permissions));
+        boolean googleUser = this.userRepository.findByUsername(auth.getName())
+                .map(User::isGoogleUser)
+                .orElse(false);
+        return ResponseEntity.ok(new CurrentUserResponse(auth.getName(), permissions, googleUser));
     }
 
     @Override
@@ -163,48 +168,25 @@ public class AuthController implements AuthControllerTemplate {
 
     @Override
     public ResponseEntity<?> googleLogin(@NonNull GoogleLoginRequest request) {
-
-        //see if this is an existing user
-        boolean existingUser = this.googleAuthenticationService.isExistingGoogleUser(request);
-        User user;
-        if (!existingUser) {
-
-            //user is new, need to create a new user
-
-            //can only create new users if they are verified with discord
-            if (!this.discordTicketService.isValid(request.discordTicket())) {
-                return ResponseEntity.badRequest().body("Discord authentication is required");
-            }
-
-            //create our user
-            try {
-                user = this.googleAuthenticationService.createNewGoogleUser(request.idToken());
-            }
-            catch (RuntimeException e) {
-                System.err.println(e.getMessage());
-                return ResponseEntity.badRequest().build();
-            }
-        }
-        else {
-            String email = this.googleAuthenticationService.extractEmailFromToken(request.idToken());
-            user = this.userRepository.findByUsername(email).orElseThrow(
-                    () -> new UsernameNotFoundException("Could not find user with name: " + email)
-            );
-        }
-
-        //we have our user, get them logged in
+        Jwt googleToken;
         try {
-            Authentication auth = this.authenticationManager.authenticate(
-                    new PreAuthenticatedAuthenticationToken(
-                            user,
-                            null
-                    )
-            );
-            return this.generateTokenFromAuth(auth);
+            googleToken = this.googleAuthenticationService.verify(request.idToken());
         }
-        catch (AuthenticationException e) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        catch (JwtException e) {
+            System.err.println("Google login failed: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Google sign in failed, please try again");
         }
+
+        User user = this.googleAuthenticationService.findUser(googleToken).orElse(null);
+        if (user == null) {
+            if (!this.discordTicketService.isValid(request.discordTicket())) {
+                return ResponseEntity.badRequest().body("No account yet. Choose sign up and verify with Discord first.");
+            }
+            user = this.googleAuthenticationService.createUser(googleToken);
+            this.notifier.notifyDiscord("A new Google account was created with username '" + user.getUsername() + "'.");
+        }
+
+        return this.generateTokenFor(user.getUsername());
     }
 
     @Override
@@ -326,8 +308,8 @@ public class AuthController implements AuthControllerTemplate {
     }
 
     @NonNull
-    private ResponseEntity<LoginResponse> generateTokenFromAuth(@NonNull Authentication auth) {
-        String token = this.jwtService.generateToken(auth.getName());
+    private ResponseEntity<LoginResponse> generateTokenFor(@NonNull String username) {
+        String token = this.jwtService.generateToken(username);
 
         ResponseCookie cookie = ResponseCookie.from("authToken", token)
                 .httpOnly(true)

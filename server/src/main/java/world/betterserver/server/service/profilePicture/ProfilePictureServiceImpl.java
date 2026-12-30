@@ -74,15 +74,13 @@ public class ProfilePictureServiceImpl implements ProfilePictureService {
 
     @Override
     public Resource load(String storedFilename) throws MalformedURLException {
-        URI uri = URI.create(storedFilename);
 
-        //string could be a URL already
-        if ("http".equalsIgnoreCase(uri.getScheme()) ||
-                "https".equalsIgnoreCase(uri.getScheme())) {
-            return new UrlResource(uri);
+        //Google profile pictures are stored as full URLs
+        if (storedFilename.startsWith("https://") || storedFilename.startsWith("http://")) {
+            return new UrlResource(URI.create(storedFilename));
         }
 
-        //return from our stored files
+        //anything else is a local file, which may have spaces in its name
         return new UrlResource(this.uploadRoot.resolve(storedFilename).toUri());
     }
 }

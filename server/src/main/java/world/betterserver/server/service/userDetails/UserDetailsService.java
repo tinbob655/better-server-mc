@@ -11,6 +11,7 @@ import world.betterserver.server.model.entity.user.UserRepository;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Objects;
 
 @RequiredArgsConstructor
 @Service
@@ -31,7 +32,7 @@ public class UserDetailsService implements org.springframework.security.core.use
 
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getUsername())
-                .password(user.getPasswordHash())
+                .password(Objects.requireNonNullElse(user.getPasswordHash(), ""))
                 .disabled(false)
                 .authorities(grantedPermissions)
                 .build();

@@ -6,6 +6,7 @@ import type {CredentialResponse} from "@react-oauth/google";
 export interface AuthUser {
     username: string;
     maxPermission: Permission;
+    googleUser: boolean;
 }
 
 export interface AuthContextValue {
@@ -13,7 +14,7 @@ export interface AuthContextValue {
     isAuthenticated: boolean;
     isLoading: boolean;
 
-    googleLogin: (googleInfo: CredentialResponse, discordTicket: string) => Promise<void>;
+    googleLogin: (googleInfo: CredentialResponse, discordTicket: string | null) => Promise<void>;
     register: (request: NewAccountRequest) => Promise<{success: boolean, error?: string}>;
     login: (request: AccountRequest) => Promise<boolean>;
     logout: () => Promise<void>;

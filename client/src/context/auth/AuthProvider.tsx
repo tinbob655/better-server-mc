@@ -13,24 +13,28 @@ import type {AxiosResponse} from "axios";
 import {maxPermissionLevel, Permission} from "../../types/permission.ts";
 import type {CredentialResponse} from "@react-oauth/google";
 
+function toAuthUser({username, permissions, googleUser}: CurrentUserResponse): AuthUser {
+    return {username, googleUser, maxPermission: maxPermissionLevel(permissions)}
+}
+
 export function AuthProvider({ children }: { children: ReactNode }): React.ReactElement {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
         axiosInstance.get("/auth/me")
-            .then((res:AxiosResponse<CurrentUserResponse>) => setUser({username: res.data.username, maxPermission: maxPermissionLevel(res.data.permissions)}))
+            .then((res:AxiosResponse<CurrentUserResponse>) => setUser(toAuthUser(res.data)))
             .catch(() => setUser(null))
             .finally(() => setIsLoading(false));
     }, []);
 
-    async function googleLogin(googleInfo: CredentialResponse, discordTicket: string): Promise<void> {
+    async function googleLogin(googleInfo: CredentialResponse, discordTicket: string | null): Promise<void> {
         const idToken = googleInfo.credential;
         if (!idToken) throw new Error("Invalid token");
 
-        await axiosInstance.post("/api/auth/google/login", {idToken, discordTicket});
+        await axiosInstance.post("/auth/google/login", {idToken, discordTicket});
         const me: AxiosResponse<CurrentUserResponse> = await axiosInstance.get("/auth/me");
-        setUser({username: me.data.username, maxPermission: maxPermissionLevel(me.data.permissions)});
+        setUser(toAuthUser(me.data));
     }
 
     async function register({username, password, profilePicture, discordTicket}: NewAccountRequest): Promise<RegistrationResponse> {
@@ -57,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }): React.React
         try {
             await axiosInstance.post("/auth/login", request);
             const me: AxiosResponse<CurrentUserResponse> = await axiosInstance.get("/auth/me");
-            setUser({username: me.data.username, maxPermission: maxPermissionLevel(me.data.permissions)});
+            setUser(toAuthUser(me.data));
             return true;
         }
         catch {

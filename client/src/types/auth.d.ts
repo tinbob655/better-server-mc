@@ -1,6 +1,7 @@
 export interface CurrentUserResponse {
     username: string;
     permissions: string[];
+    googleUser: boolean;
 }
 
 export interface RegistrationResponse {

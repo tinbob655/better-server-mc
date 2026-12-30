@@ -55,7 +55,8 @@ public class SecurityConfig {
                                 "/api/auth/register",
                                 "/api/auth/login",
                                 "/api/auth/logout",
-                                "/api/auth/discord/callback"
+                                "/api/auth/discord/callback",
+                                "/api/auth/google/login"
                         ).permitAll()
 
                         /*EXAMPLE for locking a route behind a newPermission level
