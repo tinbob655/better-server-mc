@@ -1,11 +1,11 @@
-package world.betterserver.server.service.htmlSanitiser;
+package world.betterserver.server.service.sanitiser;
 
 import org.owasp.html.HtmlPolicyBuilder;
 import org.owasp.html.PolicyFactory;
 import org.springframework.stereotype.Service;
 
 @Service
-public class HtmlSanitiserImpl implements HtmlSanitiserService {
+public class HtmlSanitiser implements Sanitiser {
 
 
     @Override

@@ -19,8 +19,8 @@ import world.betterserver.server.model.entity.news.News;
 import world.betterserver.server.model.entity.news.NewsRepository;
 import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
-import world.betterserver.server.service.htmlSanitiser.HtmlSanitiserService;
 import world.betterserver.server.service.profilePicture.ProfilePictureService;
+import world.betterserver.server.service.sanitiser.HtmlSanitiser;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
@@ -41,7 +41,7 @@ class ChannelListenerTest {
     @Mock private NewsRepository newsRepository;
     @Mock private UserRepository userRepository;
     @Mock private ProfilePictureService profilePictureService;
-    @Mock private HtmlSanitiserService sanitiser;
+    @Mock private HtmlSanitiser sanitiser;
     @Mock private PasswordEncoder passwordEncoder;
 
     private ChannelListener listener;

@@ -16,9 +16,8 @@ import world.betterserver.server.model.entity.suggestion.SuggestionRepository;
 import world.betterserver.server.model.entity.suggestion.SuggestionStatus;
 import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
-import world.betterserver.server.service.htmlSanitiser.HtmlSanitiserService;
 import world.betterserver.server.service.nofitication.NotificationServiceImpl;
-
+import world.betterserver.server.service.sanitiser.HtmlSanitiser;
 
 import java.security.Principal;
 import java.time.Instant;
@@ -31,7 +30,7 @@ public class SuggestionController implements SuggestionControllerTemplate {
     private final SuggestionRepository suggestionRepository;
     private final UserRepository userRepository;
     private final NotificationServiceImpl notifier;
-    private final HtmlSanitiserService sanitiser;
+    private final HtmlSanitiser sanitiser;
 
     @Override
     public List<SuggestionResponse> getOpenSuggestions() {

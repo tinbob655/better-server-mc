@@ -13,7 +13,7 @@ import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
 import world.betterserver.server.model.entity.wiki.Wiki;
 import world.betterserver.server.model.entity.wiki.WikiRepository;
-import world.betterserver.server.service.htmlSanitiser.HtmlSanitiserService;
+import world.betterserver.server.service.sanitiser.HtmlSanitiser;
 
 import java.security.Principal;
 import java.time.Instant;
@@ -28,7 +28,7 @@ public class WikiController implements WikiControllerTemplate {
 
     private final WikiRepository wikiRepository;
     private final UserRepository userRepository;
-    private final HtmlSanitiserService sanitiser;
+    private final HtmlSanitiser sanitiser;
 
     @Override
     public List<WikiSummary> getWikiSummaries() {

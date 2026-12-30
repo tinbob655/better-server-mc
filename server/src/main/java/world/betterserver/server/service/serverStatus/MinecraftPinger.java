@@ -8,7 +8,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import world.betterserver.server.model.dto.response.serverStatus.ServerStatusMessage;
-import world.betterserver.server.service.minecraft.MCSanitiser;
+import world.betterserver.server.service.sanitiser.MCSanitiser;
 
 import java.io.*;
 import java.net.InetSocketAddress;
@@ -80,7 +80,7 @@ public class MinecraftPinger {
             playerList.add(
                     new ServerStatusMessage.Player(
                             p.path("id").asString(""),
-                            this.sanitiser.clean(p.path("name").asString(""))
+                            this.sanitiser.sanitise(p.path("name").asString(""))
                     )
             );
         }
@@ -90,7 +90,7 @@ public class MinecraftPinger {
                 true,
                 System.currentTimeMillis(),
                 new ServerStatusMessage.Version(
-                        this.sanitiser.clean(version.path("name").asString("")),
+                        this.sanitiser.sanitise(version.path("name").asString("")),
                         version.path("protocol").asInt(0)
                 ),
                 new ServerStatusMessage.Players(
@@ -98,7 +98,7 @@ public class MinecraftPinger {
                         players.path("max").asInt(0),
                         playerList
                 ),
-                new ServerStatusMessage.Motd(this.sanitiser.clean(this.flatten(root.path("description")))),
+                new ServerStatusMessage.Motd(this.sanitiser.sanitise(this.flatten(root.path("description")))),
                 root.path("favicon").asString("")
         );
     }

@@ -12,8 +12,8 @@ import world.betterserver.server.model.entity.news.News;
 import world.betterserver.server.model.entity.news.NewsRepository;
 import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
-import world.betterserver.server.service.htmlSanitiser.HtmlSanitiserService;
 import world.betterserver.server.service.profilePicture.ProfilePictureService;
+import world.betterserver.server.service.sanitiser.HtmlSanitiser;
 
 import java.io.IOException;
 import java.security.SecureRandom;
@@ -30,7 +30,7 @@ public final class ChannelListener extends ListenerAdapter {
     private final NewsRepository newsRepository;
     private final UserRepository userRepository;
     private final ProfilePictureService profilePictureService;
-    private final HtmlSanitiserService sanitiser;
+    private final HtmlSanitiser sanitiser;
     private final PasswordEncoder passwordEncoder;
 
     @Value("${discord.channels.announcements}")

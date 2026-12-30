@@ -13,7 +13,7 @@ import world.betterserver.server.model.entity.news.News;
 import world.betterserver.server.model.entity.news.NewsRepository;
 import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
-import world.betterserver.server.service.htmlSanitiser.HtmlSanitiserService;
+import world.betterserver.server.service.sanitiser.HtmlSanitiser;
 
 import java.security.Principal;
 import java.time.Instant;
@@ -25,7 +25,7 @@ public class NewsController implements NewsControllerTemplate {
 
     private final NewsRepository newsRepository;
     private final UserRepository userRepository;
-    private final HtmlSanitiserService sanitiser;
+    private final HtmlSanitiser sanitiser;
 
     @Override
     public List<NewsResponse> getAllNews() {
