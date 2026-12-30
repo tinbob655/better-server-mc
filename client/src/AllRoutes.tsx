@@ -13,6 +13,8 @@ const Players = lazy(() => import('./pages/players/Players.tsx'));
 const Leaderboards = lazy(() => import("./pages/leaderboards/Leaderboards.tsx"));
 const Wiki = lazy(() => import("./pages/wiki/Wiki.tsx"));
 const Admin = lazy(() => import('./pages/admin/Admin.tsx'));
+const PrivacyPolicy = lazy(() => import("./pages/privacyPolicy/PrivacyPolicy.tsx"));
+const TermsOfService = lazy(() => import("./pages/termsOfService/TermsOfService.tsx"));
 
 const pageInfo: [string, React.ComponentType][] = [
     ['', Home],
@@ -26,6 +28,8 @@ const pageInfo: [string, React.ComponentType][] = [
     ['leaderboards', Leaderboards],
     ['wiki', Wiki],
     ['admin', Admin],
+    ['privacyPolicy', PrivacyPolicy],
+    ['termsOfService', TermsOfService],
 ];
 
 export default function AllRoutes(): React.ReactElement {

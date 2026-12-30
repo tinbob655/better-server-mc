@@ -19,4 +19,33 @@ footer {
       width: min(60vw, 200px);
     }
   }
+
+  div.boringLegalStuff {
+    margin-top: 3rem;
+    opacity: 0.75;
+
+    > div {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      justify-content: center;
+
+      p {
+        font-family: monospace;
+        font-size: 14px;
+
+        transition: transform vars.$transition-base;
+        &:hover {
+          transform: scale(1.05);
+        }
+      }
+
+      * {
+        margin-top: 0;
+        margin-bottom: 0;
+        padding-top: 0;
+        padding-bottom: 0
+      }
+    }
+  }
 }

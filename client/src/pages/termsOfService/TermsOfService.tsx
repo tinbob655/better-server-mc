@@ -1,0 +1,53 @@
+import React from 'react';
+import PageHeader from "../../components/PageHeader.tsx";
+
+export default function TermsOfService(): React.ReactElement {
+
+    return (
+        <React.Fragment>
+            <PageHeader title={"Terms of Service"} subtitle={"Boring legal stuff"} />
+
+        <h1>
+                This is ugly, I don't care
+        </h1>
+
+            \<h2>Terms of Service\</h2> \<p>\<strong>Last updated:\</strong> 30 December 2026\</p>
+
+            \<h2>1. Introduction\</h2> \<p>Welcome to Better Server, available at \<a href="[https://better-server.com](https://better-server.com)">[https://better-server.com](https://better-server.com)\</a>.\</p> \<p>These Terms of Service ("Terms") govern your access to and use of Better Server ("the Service", "we", "us" or "our").\</p> \<p>By accessing or using Better Server, you agree to be bound by these Terms. If you do not agree, you must not use the Service.\</p>
+
+            \<h2>2. Description of the Service\</h2> \<p>Better Server provides a web-based interface for managing and administering Minecraft server environments.\</p> \<p>Depending on the functionality made available, the Service may allow authorised users to:\</p> \<ul> \<li>View server status and operational information.\</li> \<li>Start, stop and restart Minecraft server processes.\</li> \<li>View server console output.\</li> \<li>Submit commands to a Minecraft server.\</li> \<li>Modify supported server settings.\</li> \<li>Perform other administrative operations.\</li> \</ul> \<p>The Service acts as a management interface and does not itself guarantee the availability, performance or stability of any Minecraft server managed through it.\</p>
+
+            \<h2>3. Eligibility and Accounts\</h2> \<p>Certain features of Better Server may require authentication.\</p> \<p>You agree to:\</p> \<ul> \<li>Provide accurate information when creating or maintaining an account.\</li> \<li>Keep your authentication credentials secure.\</li> \<li>Not share account access with unauthorised individuals.\</li> \<li>Notify us if you become aware of unauthorised access to your account.\</li> \<li>Take responsibility for activities performed using your account.\</li> \</ul> \<p>We reserve the right to suspend or terminate accounts that violate these Terms or threaten the security or integrity of the Service.\</p>
+
+            \<h2>4. Acceptable Use\</h2> \<p>You agree to use Better Server only for lawful purposes and in accordance with these Terms.\</p> \<p>You must not:\</p> \<ul> \<li>Attempt to gain unauthorised access to the Service or its infrastructure.\</li> \<li>Circumvent authentication or security mechanisms.\</li> \<li>Exploit vulnerabilities or interfere with the operation of the Service.\</li> \<li>Use the Service to execute malicious, unlawful or unauthorised commands.\</li> \<li>Attempt to access another person's server or information without permission.\</li> \<li>Introduce malicious software, scripts or other harmful content.\</li> \<li>Interfere with the availability or performance of the Service.\</li> \<li>Use the Service in a way that violates applicable laws or regulations.\</li> \</ul> \<p>You must also comply with any applicable rules, licences and terms governing Minecraft and associated third-party software.\</p>
+
+            \<h2>5. Server Administration and Responsibility\</h2> \<p>Better Server provides administrative functionality that may directly affect the operation of a Minecraft server.\</p> \<p>You acknowledge that administrative operations may:\</p> \<ul> \<li>Interrupt server availability.\</li> \<li>Cause players to be disconnected.\</li> \<li>Change server configuration.\</li> \<li>Modify or delete server data.\</li> \<li>Affect the gameplay experience of other users.\</li> \<li>Cause data loss or unexpected server behaviour.\</li> \</ul> \<p>You are responsible for ensuring that you have appropriate authorisation before performing administrative actions.\</p> \<p>You should maintain appropriate backups of your server files and databases.\</p> \<p>We are not responsible for data loss, downtime, configuration changes or other consequences resulting from administrative actions performed by you or other authorised users, except where liability cannot lawfully be excluded.\</p>
+
+            \<h2>6. Third-Party Services and Software\</h2> \<p>Better Server may integrate with or rely on third-party services, including authentication providers and Minecraft-related software.\</p> \<p>These services are subject to their own terms, policies and licensing arrangements.\</p> \<p>We do not control and are not responsible for the availability, operation or policies of third-party services.\</p> \<p>Minecraft is a trademark of Microsoft Corporation and its affiliates. Better Server is an independent service and is not affiliated with, endorsed by or officially associated with Mojang Studios or Microsoft.\</p>
+
+            \<h2>7. Availability and Changes to the Service\</h2> \<p>We aim to keep Better Server operational and accessible but do not guarantee uninterrupted availability.\</p> \<p>The Service may occasionally be unavailable due to:\</p> \<ul> \<li>Maintenance or updates.\</li> \<li>Technical failures.\</li> \<li>Hosting or infrastructure issues.\</li> \<li>Security incidents.\</li> \<li>Circumstances outside our reasonable control.\</li> \</ul> \<p>We reserve the right to modify, suspend or discontinue any part of the Service where reasonably necessary.\</p> \<p>Where reasonably practicable, we will provide advance notice of significant planned interruptions.\</p>
+
+            \<h2>8. Intellectual Property\</h2> \<p>Unless otherwise stated, the intellectual property rights in Better Server, including its website design, branding, source code and original content, belong to us or our licensors.\</p> \<p>You may not reproduce, distribute, modify or commercially exploit protected elements of the Service without appropriate permission.\</p> \<p>These Terms do not transfer ownership of any intellectual property to you.\</p> \<p>Third-party trademarks, software and materials remain the property of their respective owners.\</p>
+
+            \<h2>9. Suspension and Termination\</h2> \<p>We may suspend or terminate your access to Better Server where:\</p> \<ul> \<li>You materially breach these Terms.\</li> \<li>Your account presents a security risk.\</li> \<li>Your use of the Service is unlawful.\</li> \<li>Suspension is necessary to protect the Service or other users.\</li> \<li>We discontinue the Service.\</li> \</ul> \<p>Where appropriate, we will attempt to provide notice and an opportunity to resolve the issue before terminating access.\</p> \<p>You may stop using the Service at any time.\</p> \<p>Termination of access does not affect rights or obligations that arose before termination.\</p>
+
+            \<h2>10. Disclaimers\</h2> \<p>Better Server is provided on an "as is" and "as available" basis, to the extent permitted by law.\</p> \<p>We make no guarantee that:\</p> \<ul> \<li>The Service will always be available.\</li> \<li>The Service will be free from errors or interruptions.\</li> \<li>Every feature will be compatible with every Minecraft version or server environment.\</li> \<li>Administrative operations will always produce the expected result.\</li> \<li>Data will never be lost or corrupted.\</li> \</ul> \<p>You use the Service at your own risk and should maintain appropriate backups of important information.\</p> \<p>Nothing in these Terms excludes any guarantee, warranty or right that cannot lawfully be excluded.\</p>
+
+            \<h2>11. Limitation of Liability\</h2> \<p>To the maximum extent permitted by applicable law, we will not be liable for:\</p> \<ul> \<li>Indirect or consequential losses.\</li> \<li>Loss of profits, revenue or business opportunities.\</li> \<li>Loss of data resulting from circumstances outside our reasonable control.\</li> \<li>Server downtime or interruptions.\</li> \<li>Problems arising from third-party services or infrastructure.\</li> \<li>Unauthorised actions performed using credentials or accounts under your control.\</li> \</ul> \<p>Nothing in these Terms excludes or limits liability for:\</p> \<ul> \<li>Death or personal injury caused by negligence.\</li> \<li>Fraud or fraudulent misrepresentation.\</li> \<li>Any liability that cannot legally be excluded or limited.\</li> \<li>Your statutory rights as a consumer, where applicable.\</li> \</ul> \<p>If you are a consumer, nothing in these Terms affects your rights under applicable consumer protection legislation.\</p>
+
+            \<h2>12. Indemnity\</h2> \<p>To the extent permitted by law, you agree to be responsible for losses, claims and expenses arising directly from your unlawful use of the Service or your material breach of these Terms.\</p> \<p>Nothing in this section requires you to indemnify us for losses caused by our own negligence, breach of contract or unlawful conduct.\</p>
+
+            \<h2>13. Privacy\</h2> \<p>Your use of Better Server is also governed by our Privacy Policy:\</p> \<p>\<a href="[https://better-server.com/privacy](https://better-server.com/privacy)">[https://better-server.com/privacy](https://better-server.com/privacy)\</a>\</p> \<p>The Privacy Policy explains how we collect, use and protect personal information.\</p>
+
+            \<h2>14. Changes to These Terms\</h2> \<p>We may revise these Terms from time to time.\</p> \<p>Updated Terms will be published on this page with a revised date.\</p> \<p>Where changes are significant, we will make reasonable efforts to notify affected users.\</p> \<p>Your continued use of Better Server following the publication of updated Terms constitutes acceptance of those changes, to the extent permitted by law.\</p>
+
+            \<h2>15. Governing Law\</h2> \<p>These Terms are governed by the laws of England and Wales.\</p> \<p>Any disputes arising in connection with these Terms will be subject to the jurisdiction of the courts of England and Wales, except where applicable consumer protection laws provide otherwise.\</p>
+
+            \<h2>16. Contact\</h2>
+            \<p>If you have questions about these Terms, please contact us:\</p>
+            \<p>\<strong>Email:\</strong> [Your contact email]\</p>
+            \<p>\<strong>Website:\</strong> \<a href="[https://better-server.com](https://better-server.com)">[https://better-server.com](https://better-server.com)\</a>\</p>
+
+        </React.Fragment>
+    )
+}
