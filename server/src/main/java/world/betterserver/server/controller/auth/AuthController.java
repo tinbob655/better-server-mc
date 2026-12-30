@@ -17,10 +17,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-import world.betterserver.server.model.dto.request.auth.AccountRequest;
-import world.betterserver.server.model.dto.request.auth.ChangePasswordRequest;
-import world.betterserver.server.model.dto.request.auth.ChangePermissionRequest;
-import world.betterserver.server.model.dto.request.auth.RegisterRequest;
+import world.betterserver.server.model.dto.request.auth.*;
 import world.betterserver.server.model.dto.response.auth.CurrentUserResponse;
 import world.betterserver.server.model.dto.response.auth.LoginResponse;
 import world.betterserver.server.model.dto.response.auth.UserSummary;
@@ -170,6 +167,12 @@ public class AuthController implements AuthControllerTemplate {
                 verified ? "Discord membership verified!" : "Could not verify your Discord membership."
         );
         return ResponseEntity.ok().body(html);
+    }
+
+    @Override
+    public ResponseEntity<?> googleLogin(GoogleLoginRequest request) {
+        //TODO: IMPLEMENT ME
+        return null;
     }
 
     @Override

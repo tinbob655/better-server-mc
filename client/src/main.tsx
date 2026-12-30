@@ -5,6 +5,7 @@ import {BrowserRouter} from "react-router";
 import {AuthProvider} from "./context/auth/AuthProvider.tsx";
 import {ServerStatusProvider} from "./context/serverStatus/ServerStatusProvider.tsx";
 import ServerStatusOverlay from "./pages/serverStatus/serverStatusOverlay/ServerStatusOverlay.tsx";
+import {GoogleOAuthProvider} from "@react-oauth/google";
 
 import Header from "./components/header/Header.tsx";
 import AllRoutes from "./AllRoutes.tsx";
@@ -13,22 +14,24 @@ import Footer from "./components/footer/Footer.tsx";
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
       <AuthProvider>
-          <ServerStatusProvider>
-            <BrowserRouter>
+          <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
+              <ServerStatusProvider>
+                <BrowserRouter>
 
-                <Header/>
-                <ServerStatusOverlay/>
+                    <Header/>
+                    <ServerStatusOverlay/>
 
-                <div id={"content"}>
-                    <Suspense>
-                        <AllRoutes/>
-                    </Suspense>
-                </div>
+                    <div id={"content"}>
+                        <Suspense>
+                            <AllRoutes/>
+                        </Suspense>
+                    </div>
 
-                <Footer/>
+                    <Footer/>
 
-            </BrowserRouter>
-          </ServerStatusProvider>
+                </BrowserRouter>
+              </ServerStatusProvider>
+          </GoogleOAuthProvider>
       </AuthProvider>
   </StrictMode>,
 )

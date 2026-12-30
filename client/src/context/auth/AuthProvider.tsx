@@ -11,6 +11,7 @@ import type {
 } from "../../types/auth";
 import type {AxiosResponse} from "axios";
 import {maxPermissionLevel, Permission} from "../../types/permission.ts";
+import type {CredentialResponse} from "@react-oauth/google";
 
 export function AuthProvider({ children }: { children: ReactNode }): React.ReactElement {
     const [user, setUser] = useState<AuthUser | null>(null);
@@ -22,6 +23,15 @@ export function AuthProvider({ children }: { children: ReactNode }): React.React
             .catch(() => setUser(null))
             .finally(() => setIsLoading(false));
     }, []);
+
+    async function googleLogin(googleInfo: CredentialResponse): Promise<void> {
+        const idToken = googleInfo.credential;
+        if (!idToken) throw new Error("Invalid token");
+
+        await axiosInstance.post("/api/auth/google/login", idToken);
+        const me: AxiosResponse<CurrentUserResponse> = await axiosInstance.get("/auth/me");
+        setUser({username: me.data.username, maxPermission: maxPermissionLevel(me.data.permissions)});
+    }
 
     async function register({username, password, profilePicture, discordTicket}: NewAccountRequest): Promise<RegistrationResponse> {
         try {
@@ -99,6 +109,8 @@ export function AuthProvider({ children }: { children: ReactNode }): React.React
             user,
             isAuthenticated: !!user,
             isLoading,
+
+            googleLogin,
             register,
             login,
             logout,

@@ -6,8 +6,15 @@ import FancyButton from "../../fancyButton/FancyButton.tsx";
 import PasswordInput from "../../form/passwordInput/PasswordInput.tsx";
 import useDiscordVerification from "../../../hooks/useDiscordVerification.ts";
 import type {RegistrationResponse} from "../../../types/auth";
+import type {CredentialResponse} from "@react-oauth/google";
+import {parseAxiosError} from "../../../functions/parseAxiosError.ts";
 
 const FileInput = lazy(() => import("../../form/fileInput/FileInput.tsx"));
+const GoogleLogin = lazy(() =>
+    import("@react-oauth/google").then(module => ({
+        default: module.GoogleLogin
+    }))
+)
 
 interface LoginPopupParams {
     closeFunction: () => void;
@@ -15,7 +22,7 @@ interface LoginPopupParams {
 
 export default function LoginPopup({closeFunction}: LoginPopupParams): React.ReactElement {
 
-    const {register, login} = useAuth();
+    const {register, login, googleLogin} = useAuth();
     const {
         ticket: discordTicket,
         verifying: verifyingDiscord,
@@ -31,6 +38,8 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
     const [password, setPassword] = useState<string>('');
     const [confirmedPassword, setConfirmedPassword] = useState<string>('');
     const [profilePicture, setProfilePicture] = useState<File | null>(null);
+
+    const [showGoogleButton, setShowGoogleButton] = useState<boolean>(false);
 
     function toggleMode(): void {
         setMode(prev => prev === 'LOGIN' ? 'SIGNUP' : 'LOGIN');
@@ -70,6 +79,13 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
         }
 
         setIsLoading(false);
+    }
+
+    function handleGoogleLogin(googleInfo: CredentialResponse): void {
+        setIsLoading(true);
+        googleLogin(googleInfo)
+            .catch(err => setError(parseAxiosError(err)))
+            .finally(() => setIsLoading(false));
     }
 
     return (
@@ -130,6 +146,27 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
                         disabled={isLoading}
                     />
                     {error && <p className={"errorText"}>{error}</p>}
+
+                    {/*log in with Google button*/}
+                    <div className={"sectionDivider"} style={{width: '66%', height: 2, marginTop: '1rem', marginBottom: '1rem'}}/>
+                    <FancyButton
+                        label={`Or ${mode === "LOGIN" ? "log in" : "sign up"} with google`}
+                        onClick={() => setShowGoogleButton(prev => !prev)}
+                    />
+                    <Suspense>
+                        {showGoogleButton && (
+                            <div style={{width: '75%', marginLeft: 'auto', marginRight: 'auto', marginTop: '1rem'}}>
+                                <GoogleLogin
+                                    onSuccess={handleGoogleLogin}
+                                    onError={() => setError("Failed to log in with Google")}
+                                    useOneTap
+                                    text={mode === 'LOGIN' ? "signin_with" : "signup_with"}
+                                    shape={"pill"}
+                                    theme={"filled_black"}
+                                />
+                            </div>
+                        )}
+                    </Suspense>
                 </React.Fragment>
             )}
 

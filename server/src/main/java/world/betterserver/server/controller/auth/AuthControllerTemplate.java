@@ -7,10 +7,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import world.betterserver.server.model.dto.request.auth.AccountRequest;
-import world.betterserver.server.model.dto.request.auth.ChangePasswordRequest;
-import world.betterserver.server.model.dto.request.auth.ChangePermissionRequest;
-import world.betterserver.server.model.dto.request.auth.RegisterRequest;
+import world.betterserver.server.model.dto.request.auth.*;
 import world.betterserver.server.model.dto.response.auth.CurrentUserResponse;
 import world.betterserver.server.model.dto.response.auth.LoginResponse;
 import world.betterserver.server.model.dto.response.auth.UserSummary;
@@ -37,6 +34,11 @@ public interface AuthControllerTemplate {
 
     @GetMapping(value = "/discord/callback", produces = MediaType.TEXT_HTML_VALUE)
     ResponseEntity<String> discordCallback(@RequestParam String code);
+
+    //users can use Google to log in / sign up
+    @PostMapping("/google/login")
+    ResponseEntity<?> googleLogin(@RequestBody @Valid GoogleLoginRequest request);
+
 
     @PostMapping("/logout")
     ResponseEntity<?> logout();

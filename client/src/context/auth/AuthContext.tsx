@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react';
 import type {Permission} from "../../types/permission.ts";
 import type {AccountRequest, ChangePasswordRequest, ChangePermissionRequest, NewAccountRequest} from "../../types/auth";
+import type {CredentialResponse} from "@react-oauth/google";
 
 export interface AuthUser {
     username: string;
@@ -12,6 +13,7 @@ export interface AuthContextValue {
     isAuthenticated: boolean;
     isLoading: boolean;
 
+    googleLogin: (googleInfo: CredentialResponse) => Promise<void>;
     register: (request: NewAccountRequest) => Promise<{success: boolean, error?: string}>;
     login: (request: AccountRequest) => Promise<boolean>;
     logout: () => Promise<void>;
