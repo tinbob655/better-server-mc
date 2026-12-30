@@ -19,13 +19,13 @@ public class ServerStatusWebsocket extends TextWebSocketHandler {
     private final Set<WebSocketSession> sessions = ConcurrentHashMap.newKeySet();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    //always cache the result so someone connecting between polls gets an update
-    private volatile ServerStatusMessage latestStatus = ServerStatusMessage.offline();
+    //always cache the result so someone connecting between pings gets an update
+    private volatile ServerStatusMessage latestStatus;  //null means unknown
 
     @Override
     public void afterConnectionEstablished(@NonNull WebSocketSession session) {
         this.sessions.add(session);
-        this.sendTo(session, this.latestStatus);
+        if (this.latestStatus != null) this.sendTo(session, this.latestStatus);
     }
 
     @Override
@@ -52,7 +52,7 @@ public class ServerStatusWebsocket extends TextWebSocketHandler {
         }
     }
 
-    private void sendTo(WebSocketSession session, ServerStatusMessage status) {
+    private void sendTo(@NonNull WebSocketSession session, ServerStatusMessage status) {
         if (!session.isOpen()) {
             this.sessions.remove(session);
             return;

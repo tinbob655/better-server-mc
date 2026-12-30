@@ -14,6 +14,6 @@ public class ServerStatusController implements ServerStatusControllerTemplate {
 
     @Override
     public ServerStatusMessage getServerStatus() {
-        return this.serverStatusService.fetchStatus();
+        return this.serverStatusService.current();
     }
 }
