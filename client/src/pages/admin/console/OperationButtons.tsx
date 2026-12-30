@@ -33,7 +33,7 @@ export default function OperationButtons(): React.ReactElement {
             <div className={"operationButtonsWrapper"}>
                 <FancyButton label={"Stop server"} onClick={() => operation("STOP")} disabled={!status?.online} />
                 <FancyButton label={"Start server"} onClick={() => operation("START")} disabled={status?.online} />
-                <FancyButton label={"Restart server"} onClick={() => operation("RESTART")} disabled={!status?.online} />
+                <FancyButton label={"Restart server"} onClick={() => operation("RESTART")} />
             </div>
 
             {operationError && <p className={"alignRight errorText"}>{operationError}</p>}
