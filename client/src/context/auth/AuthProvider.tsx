@@ -24,11 +24,11 @@ export function AuthProvider({ children }: { children: ReactNode }): React.React
             .finally(() => setIsLoading(false));
     }, []);
 
-    async function googleLogin(googleInfo: CredentialResponse): Promise<void> {
+    async function googleLogin(googleInfo: CredentialResponse, discordTicket: string): Promise<void> {
         const idToken = googleInfo.credential;
         if (!idToken) throw new Error("Invalid token");
 
-        await axiosInstance.post("/api/auth/google/login", idToken);
+        await axiosInstance.post("/api/auth/google/login", {idToken, discordTicket});
         const me: AxiosResponse<CurrentUserResponse> = await axiosInstance.get("/auth/me");
         setUser({username: me.data.username, maxPermission: maxPermissionLevel(me.data.permissions)});
     }

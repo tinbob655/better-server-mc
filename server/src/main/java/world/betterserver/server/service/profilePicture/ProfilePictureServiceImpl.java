@@ -9,6 +9,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.MalformedURLException;
+import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -73,6 +74,15 @@ public class ProfilePictureServiceImpl implements ProfilePictureService {
 
     @Override
     public Resource load(String storedFilename) throws MalformedURLException {
+        URI uri = URI.create(storedFilename);
+
+        //string could be a URL already
+        if ("http".equalsIgnoreCase(uri.getScheme()) ||
+                "https".equalsIgnoreCase(uri.getScheme())) {
+            return new UrlResource(uri);
+        }
+
+        //return from our stored files
         return new UrlResource(this.uploadRoot.resolve(storedFilename).toUri());
     }
 }

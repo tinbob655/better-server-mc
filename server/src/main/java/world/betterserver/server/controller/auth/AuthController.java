@@ -4,6 +4,7 @@ package world.betterserver.server.controller.auth;
 import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.authentication.preauth.PreAuthenticatedAuthenticationToken;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import world.betterserver.server.model.dto.request.auth.*;
@@ -26,6 +28,7 @@ import world.betterserver.server.model.entity.user.User;
 import world.betterserver.server.model.entity.user.UserRepository;
 import world.betterserver.server.service.discord.OAuth.DiscordOAuthService;
 import world.betterserver.server.service.discord.ticket.DiscordTicketService;
+import world.betterserver.server.service.google.GoogleAuthenticationService;
 import world.betterserver.server.service.jwt.JwtService;
 import world.betterserver.server.service.nofitication.NotificationServiceImpl;
 import world.betterserver.server.service.profilePicture.ProfilePictureService;
@@ -49,6 +52,7 @@ public class AuthController implements AuthControllerTemplate {
     private final ProfilePictureService profilePictureService;
     private final DiscordOAuthService discordOAuthService;
     private final DiscordTicketService discordTicketService;
+    private final GoogleAuthenticationService googleAuthenticationService;
 
     @Value("${jwt.expiration-ms}")
     private long expirationMs;
@@ -101,19 +105,7 @@ public class AuthController implements AuthControllerTemplate {
             Authentication auth = this.authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(request.username(), request.password())
             );
-            String token = this.jwtService.generateToken(auth.getName());
-
-            ResponseCookie cookie = ResponseCookie.from("authToken", token)
-                    .httpOnly(true)
-                    .secure(this.cookieSecure)
-                    .sameSite("Lax")
-                    .path("/")
-                    .maxAge(this.expirationMs / 1000)
-                    .build();
-
-            return ResponseEntity.ok()
-                    .header(HttpHeaders.SET_COOKIE, cookie.toString())
-                    .body(new LoginResponse(token));
+            return this.generateTokenFromAuth(auth);
         }
         catch (AuthenticationException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
@@ -170,9 +162,49 @@ public class AuthController implements AuthControllerTemplate {
     }
 
     @Override
-    public ResponseEntity<?> googleLogin(GoogleLoginRequest request) {
-        //TODO: IMPLEMENT ME
-        return null;
+    public ResponseEntity<?> googleLogin(@NonNull GoogleLoginRequest request) {
+
+        //see if this is an existing user
+        boolean existingUser = this.googleAuthenticationService.isExistingGoogleUser(request);
+        User user;
+        if (!existingUser) {
+
+            //user is new, need to create a new user
+
+            //can only create new users if they are verified with discord
+            if (!this.discordTicketService.isValid(request.discordTicket())) {
+                return ResponseEntity.badRequest().body("Discord authentication is required");
+            }
+
+            //create our user
+            try {
+                user = this.googleAuthenticationService.createNewGoogleUser(request.idToken());
+            }
+            catch (RuntimeException e) {
+                System.err.println(e.getMessage());
+                return ResponseEntity.badRequest().build();
+            }
+        }
+        else {
+            String email = this.googleAuthenticationService.extractEmailFromToken(request.idToken());
+            user = this.userRepository.findByUsername(email).orElseThrow(
+                    () -> new UsernameNotFoundException("Could not find user with name: " + email)
+            );
+        }
+
+        //we have our user, get them logged in
+        try {
+            Authentication auth = this.authenticationManager.authenticate(
+                    new PreAuthenticatedAuthenticationToken(
+                            user,
+                            null
+                    )
+            );
+            return this.generateTokenFromAuth(auth);
+        }
+        catch (AuthenticationException e) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(null);
+        }
     }
 
     @Override
@@ -291,5 +323,22 @@ public class AuthController implements AuthControllerTemplate {
             return ResponseEntity.badRequest().body("Could not find an account with name: " + username);
         }
         else return ResponseEntity.ok().build();
+    }
+
+    @NonNull
+    private ResponseEntity<LoginResponse> generateTokenFromAuth(@NonNull Authentication auth) {
+        String token = this.jwtService.generateToken(auth.getName());
+
+        ResponseCookie cookie = ResponseCookie.from("authToken", token)
+                .httpOnly(true)
+                .secure(this.cookieSecure)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(this.expirationMs / 1000)
+                .build();
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(new LoginResponse(token));
     }
 }

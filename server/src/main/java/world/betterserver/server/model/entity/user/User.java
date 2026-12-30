@@ -15,8 +15,10 @@ public class User {
     @Column(nullable = false, unique = true)
     private String username;
 
-    @Column(nullable = false)
     private String passwordHash;
+
+    @Column(nullable = false)
+    private boolean isGoogleUser = false;
 
     @Column
     private String profilePictureFileName;

@@ -82,8 +82,12 @@ export default function LoginPopup({closeFunction}: LoginPopupParams): React.Rea
     }
 
     function handleGoogleLogin(googleInfo: CredentialResponse): void {
+        if (!discordTicket) {
+            setError("Please verify your Discord membership first.");
+            return;
+        }
         setIsLoading(true);
-        googleLogin(googleInfo)
+        googleLogin(googleInfo, discordTicket)
             .catch(err => setError(parseAxiosError(err)))
             .finally(() => setIsLoading(false));
     }

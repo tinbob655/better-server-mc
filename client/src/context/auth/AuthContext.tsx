@@ -13,7 +13,7 @@ export interface AuthContextValue {
     isAuthenticated: boolean;
     isLoading: boolean;
 
-    googleLogin: (googleInfo: CredentialResponse) => Promise<void>;
+    googleLogin: (googleInfo: CredentialResponse, discordTicket: string) => Promise<void>;
     register: (request: NewAccountRequest) => Promise<{success: boolean, error?: string}>;
     login: (request: AccountRequest) => Promise<boolean>;
     logout: () => Promise<void>;
