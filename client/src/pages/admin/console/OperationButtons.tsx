@@ -13,6 +13,8 @@ export default function OperationButtons(): React.ReactElement {
     const [operationSuccess, setOperationSuccess] = useState<string | null>(null);
 
     function operation(operation: "START" | "STOP" | "RESTART"): void {
+        setOperationError(null);
+        setOperationSuccess(null);
 
         let func: () => Promise<void>;
         switch (operation) {

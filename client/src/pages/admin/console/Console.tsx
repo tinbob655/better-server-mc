@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import useMinecraft from "../../../hooks/useMinecraft.ts";
 import {useServerStatus} from "../../../context/serverStatus/ServerStatusContext.tsx";
 import OperationButtons from "./OperationButtons.tsx";
@@ -27,6 +27,12 @@ export default function Console(): React.ReactElement {
             .catch(err => setRCONError(parseAxiosError(err)))
             .finally(() => setRCONLoading(false));
     }
+
+    //clear messages on RCON command change
+    useEffect(() => {
+        setRCONError(null);
+        setRCONSuccess(false);
+    }, [RCONCommand]);
 
     return (
         <div id={"consoleWrapper"}>
